@@ -1,0 +1,44 @@
+{
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-3-7-sonnet",
+  "defaultThinkingLevel": "medium",
+  "enableSkillCommands": true,
+  "steeringMode": "one-at-a-time",
+  "followUpMode": "one-at-a-time",
+  "transport": "auto",
+  "enabledModels": [
+    "anthropic/claude-3-7-sonnet",
+    "openai/gpt-4o-mini",
+    "google/gemini-2.0-flash",
+    "deepseek/deepseek-coder-v3"
+  ],
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 12000,
+    "keepRecentTokens": 16000
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 3,
+    "baseDelayMs": 1500,
+    "provider": {
+      "timeoutMs": 900000,
+      "maxRetries": 1,
+      "maxRetryDelayMs": 45000
+    }
+  },
+  "warnings": {
+    "anthropicExtraUsage": true
+  },
+  "terminal": {
+    "showImages": true,
+    "imageWidthCells": 60
+  },
+  "images": {
+    "autoResize": true,
+    "blockImages": false
+  },
+  "markdown": {
+    "codeBlockIndent": "  "
+  }
+}
