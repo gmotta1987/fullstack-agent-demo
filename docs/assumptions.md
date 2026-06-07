@@ -4,6 +4,6 @@ Record context, decisions, and open questions discovered while collaborating wit
 
 | Date | Area | Assumption | Owner | Next Step |
 | ---- | ---- | ---------- | ----- | --------- |
-| YYYY-MM-DD | e.g., Frontend | Describe the assumption that needs confirmation | Name | Link to issue / PR |
+| 2026-05-14 | Vision Pipeline | No InsightFace integration present; created tuning guide for future work | Assistant | Review `docs/insightface-long-distance.md` during pipeline implementation |
 
 > Update this table whenever the agent or team makes a non-trivial assumption that could impact delivery or architecture.

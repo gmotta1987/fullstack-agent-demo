@@ -1,125 +1,129 @@
-# Fullstack Agent Demo Project
+# Projeto de Demonstração de Agente Fullstack
 
-This repository demonstrates a fully-instrumented pi coding agent setup for fullstack web teams. It includes project-scoped skills, workflows, prompts, and documentation patterns that model how to collaborate with an AI coding agent safely and efficiently.
+Este repositório demonstra uma configuração de agente de codificação `pi` e para `claude-code` totalmente instrumentada para equipes fullstack. Ele inclui skills, fluxos de trabalho (workflows), prompts e padrões de documentação no escopo do projeto que modelam como colaborar com um agente de codificação de IA de forma segura e eficiente.
 
-## Getting Started
+## Começando (Getting Started)
 
-1. Install [`@mariozechner/pi-coding-agent`](https://www.npmjs.com/package/@mariozechner/pi-coding-agent) and authenticate with your preferred providers.
-2. Clone or copy this directory and open it in your terminal.
-3. Launch pi from the project root:
+1. Instale o [`@mariozechner/pi-coding-agent`](https://www.npmjs.com/package/@mariozechner/pi-coding-agent) ou claude-code e autentique-se.
+2. Clone ou copie este diretório e abra-o em seu terminal.
+3. Inicie o `pi` ou `claude-code` na raiz do projeto:
    ```bash
    cd fullstack-agent-demo
    pi
    ```
-4. At startup the agent loads `AGENTS.md`, project skills, workflows, and prompts so it understands the house rules.
+4. Na inicialização, o agente carrega o `AGENTS.md`, as skills do projeto, workflows e prompts para que ele entenda as regras da casa.
 
-## Repository Map
+## Mapa do Repositório
 
 ```
 .
-├── AGENTS.md                  # Runtime guardrails for the agent
-├── README.md                  # You're here
-├── docs/                      # Shared human + agent documentation
-│   ├── architecture/          # Architecture sketches
-│   ├── incidents/             # Incident reports template
-│   ├── migrations/            # Migration execution log
-│   ├── testing/               # Test flake tracker
-│   ├── assumptions.md         # Ongoing assumptions log
-│   └── ui-catalog.md          # Component catalog
-├── workflows/                 # Execution playbooks
-│   ├── README.md              # How to use workflows
+├── AGENTS.md                  # Guardrails de execução para o agente
+├── README.md                  # Você está aqui
+├── docs/                      # Documentação compartilhada (humanos + agentes)
+│   ├── architecture/          # Rascunhos de arquitetura
+│   ├── incidents/             # Modelo para relatórios de incidentes
+│   ├── migrations/            # Log de execução de migrações
+│   ├── testing/               # Rastreador de testes intermitentes (flakes)
+│   ├── assumptions.md         # Log contínuo de premissas/suposições
+│   └── ui-catalog.md          # Catálogo de componentes
+├── workflows/                 # Playbooks de execução
+│   ├── README.md              # Como usar os workflows
 │   ├── bug-triage.md
 │   ├── feature-development.md
 │   ├── release-readiness.md
 │   └── security-hardening.md
 └── .pi/
-    ├── settings.json          # Project-scoped agent settings
-    ├── prompts/               # Prompt templates exposed as /commands
-    └── skills/                # Agent Skills (AgentSkills.io compliant)
+    ├── settings.json          # Configurações do agente no escopo do projeto
+    ├── prompts/               # Templates de prompt expostos como /commands
+    └── skills/                # Skills do Agente (compatíveis com AgentSkills.io)
         ├── backend-diagnostics/
         ├── database-migration-guardrails/
         ├── frontend-scaffolding/
         └── fullstack-testing-harness/
 ```
 
-## Agent Settings Explained (`.pi/settings.json`)
+## Configurações do Agente Explicadas (`.pi/settings.json`)
 
-| Setting | Value | Why it matters for fullstack teams |
-| ------- | ----- | ---------------------------------- |
-| `defaultProvider` | `anthropic` | Opts into strong reasoning defaults while keeping provider-specific overrides available. |
-| `defaultModel` | `claude-3-7-sonnet` | Balanced latency vs. reasoning depth for mixed frontend/backend work. |
-| `defaultThinkingLevel` | `medium` | Provides step-by-step reasoning without runaway cost. |
-| `enableSkillCommands` | `true` | Registers skills as `/skill:<name>` for quick manual invocation. |
-| `steeringMode` / `followUpMode` | `one-at-a-time` | Prevents queued prompts from piling up while the agent is mid-change. |
-| `transport` | `auto` | Lets pi negotiate SSE vs. WebSocket based on provider support. |
-| `enabledModels` | `claude`, `gpt-4o-mini`, `gemini-2.0-flash`, `deepseek-coder-v3` | Curated rotation for cross-vendor testing and benchmarking. |
-| `compaction.reserveTokens` | `12000` | Leaves room for rich diffs/tests when contexts grow large. |
-| `compaction.keepRecentTokens` | `16000` | Keeps latest changes un-summarized during long sessions. |
-| `retry` block | 3 attempts, 1.5s base delay | Handles flaky provider responses without human intervention. |
-| `terminal.showImages` | `true` | Allows inline screenshots or design references to display in the terminal UI. |
-| `images.autoResize` | `true` | Prevents oversized assets from bloating requests. |
-| `markdown.codeBlockIndent` | two spaces | Matches documentation style guides used in the project. |
+| Configuração                    | Valor                                                            | Por que é importante para equipes fullstack                                                               |
+| ------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `defaultProvider`               | `anthropic`                                                      | Opta por padrões de raciocínio fortes, mantendo a possibilidade de sobrescritas específicas por provedor. |
+| `defaultModel`                  | `claude-3-7-sonnet`                                              | Equilibra latência vs. profundidade de raciocínio para trabalhos mistos de frontend/backend.              |
+| `defaultThinkingLevel`          | `medium`                                                         | Fornece raciocínio passo a passo sem custos excessivos.                                                   |
+| `enableSkillCommands`           | `true`                                                           | Registra skills como `/skill:<nome>` para invocação manual rápida.                                        |
+| `steeringMode` / `followUpMode` | `one-at-a-time`                                                  | Evita que prompts na fila se acumulem enquanto o agente está no meio de uma alteração.                    |
+| `transport`                     | `auto`                                                           | Permite que o `pi` negocie SSE vs. WebSocket com base no suporte do provedor.                             |
+| `enabledModels`                 | `claude`, `gpt-4o-mini`, `gemini-2.0-flash`, `deepseek-coder-v3` | Rotação curada para testes e benchmarks entre diferentes fornecedores.                                    |
+| `compaction.reserveTokens`      | `12000`                                                          | Deixa espaço para diffs/testes ricos quando o contexto se torna muito grande.                             |
+| `compaction.keepRecentTokens`   | `16000`                                                          | Mantém as alterações mais recentes sem resumo durante sessões longas.                                     |
+| Bloco `retry`                   | 3 tentativas, 1.5s de atraso base                                | Lida com respostas intermitentes do provedor sem intervenção humana.                                      |
+| `terminal.showImages`           | `true`                                                           | Permite que capturas de tela inline ou referências de design sejam exibidas na interface do terminal.     |
+| `images.autoResize`             | `true`                                                           | Evita que ativos (assets) superdimensionados sobrecarreguem as requisições.                               |
+| `markdown.codeBlockIndent`      | dois espaços                                                     | Segue os guias de estilo de documentação usados no projeto.                                               |
 
-Adjust the JSON to align with your provider choices (e.g., swap in `openai/gpt-4o` or `google/gemini-2.0-pro`).
+Ajuste o JSON para alinhar com suas escolhas de provedor (ex: trocar para `openai/gpt-4o` ou `google/gemini-2.0-pro`).
 
 ## Guardrails (`AGENTS.md`)
 
-The root `AGENTS.md` enforces baseline behaviors:
-- Require a plan, tests, and contract updates before merging.
-- Point the agent to workflow documents and skill files instead of improvising commands.
-- Capture assumptions in `docs/assumptions.md` for traceability.
+O arquivo raiz `AGENTS.md` impõe comportamentos básicos:
 
-## Skills Overview (`.pi/skills/`)
+- Exige um plano, testes e atualizações de contrato antes de fazer o merge.
+- Direciona o agente para documentos de workflow e arquivos de skill em vez de improvisar comandos.
+- Registra as suposições/premissas no `docs/assumptions.md` para rastreabilidade.
 
-Each skill follows the [Agent Skills specification](https://agentskills.io/specification) and documents repeatable workflows:
+## Visão Geral das Skills (`.pi/skills/`)
 
-| Skill | Use Case | Highlights |
-| ----- | -------- | ---------- |
-| [`frontend-scaffolding`](.pi/skills/frontend-scaffolding/SKILL.md) | Spin up React/Vite features | Component generator, Storybook + accessibility commands, design token guidance. |
-| [`backend-diagnostics`](.pi/skills/backend-diagnostics/SKILL.md) | Investigate API incidents | Log/metrics shortcuts, contract validation, incident documentation hooks. |
-| [`database-migration-guardrails`](.pi/skills/database-migration-guardrails/SKILL.md) | Ship safe schema changes | Rollback generation, staging validation, performance profiling. |
-| [`fullstack-testing-harness`](.pi/skills/fullstack-testing-harness/SKILL.md) | Maintain comprehensive tests | Layered test matrix, flake tracking, contract + e2e coverage commands. |
+Cada skill segue a [Especificação Agent Skills](https://agentskills.io/specification) e documenta workflows reproduzíveis:
 
-Extend these skills with scripts or additional docs when new scenarios emerge.
+| Skill                                                                                | Caso de Uso                         | Destaques                                                                                     |
+| ------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| [`frontend-scaffolding`](.pi/skills/frontend-scaffolding/SKILL.md)                   | Criar features em React/Vite        | Gerador de componentes, comandos Storybook + acessibilidade, orientações sobre design tokens. |
+| [`backend-diagnostics`](.pi/skills/backend-diagnostics/SKILL.md)                     | Investigar incidentes na API        | Atalhos de logs/métricas, validação de contratos, hooks para documentação de incidentes.      |
+| [`database-migration-guardrails`](.pi/skills/database-migration-guardrails/SKILL.md) | Enviar alterações de schema seguras | Geração de rollback, validação em staging, profiling de performance.                          |
+| [`fullstack-testing-harness`](.pi/skills/fullstack-testing-harness/SKILL.md)         | Manter testes abrangentes           | Matriz de testes em camadas, rastreamento de flakes, comandos de cobertura e2e + contrato.    |
 
-## Workflow Playbooks (`workflows/`)
+Estenda essas skills com scripts ou documentos adicionais quando novos cenários surgirem.
 
-Workflows capture cross-team agreements that the agent references:
-- **Feature Development** — From discovery to deployment with migration planning and telemetry.
-- **Bug Triage** — Structured intake, reproduction, fix, and prevention.
-- **Release Readiness** — Launch checklist spanning security, operations, and communication.
-- **Security Hardening** — Cadenced security review and remediation steps.
+## Playbooks de Workflow (`workflows/`)
 
-Link these documents in tickets or request the agent to consult them during planning.
+Os workflows capturam acordos entre equipes que o agente deve consultar:
 
-## Prompt Templates (`.pi/prompts/`)
+- **Desenvolvimento de Features (Feature Development)** — Da descoberta ao deploy, com planejamento de migração e telemetria.
+- **Triagem de Bugs (Bug Triage)** — Recepção estruturada, reprodução, correção e prevenção.
+- **Prontidão para Lançamento (Release Readiness)** — Checklist de lançamento abrangendo segurança, operações e comunicação.
+- **Fortalecimento de Segurança (Security Hardening)** — Revisão de segurança cadenciada e etapas de correção.
 
-- [`code-review.md`](.pi/prompts/code-review.md) — Structured review rubric focusing on contracts, migrations, observability, and security.
-- [`architecture-brief.md`](.pi/prompts/architecture-brief.md) — Quick template for summarizing system impact before implementation.
+Vincule esses documentos em tickets (chamados) ou peça ao agente para consultá-los durante o planejamento.
 
-Invoke with `/code-review` or `/architecture-brief` inside pi.
+## Templates de Prompt (`.pi/prompts/`)
 
-## Shared Documentation (`docs/`)
+- [`code-review.md`](.pi/prompts/code-review.md) — Rúbrica de revisão estruturada com foco em contratos, migrações, observabilidade e segurança.
+- [`architecture-brief.md`](.pi/prompts/architecture-brief.md) — Template rápido para resumir o impacto no sistema antes da implementação.
 
-Centralized references that both humans and the agent keep current:
-- Architecture diagrams under `docs/architecture/`
-- Incident write-ups in `docs/incidents/`
-- Migration status in `docs/migrations/log.md`
-- Testing flakes tracked via `docs/testing/flakes.md`
-- UI component catalog in `docs/ui-catalog.md`
+Invoque com `/code-review` ou `/architecture-brief` dentro do `pi`.
 
-## Customizing for Your Team
+## Documentação Compartilhada (`docs/`)
 
-- Swap Node package managers or scripts in the skills to match your tooling (npm, yarn, turbo, etc.).
-- Add service-specific skills (e.g., `payments-settlement`, `ml-model-serving`).
-- Expand workflows with domain-specific steps (mobile apps, data pipelines).
-- Publish this setup as a pi package by adding a `package.json` with a `pi` manifest.
+Referências centralizadas que humanos e o agente mantêm atualizadas:
 
-## Contributing Improvements
+- Diagramas de arquitetura em `docs/architecture/`
+- Relatórios de incidentes em `docs/incidents/`
+- Status de migração em `docs/migrations/log.md`
+- Flakes de teste rastreados via `docs/testing/flakes.md`
+- Catálogo de componentes de UI em `docs/ui-catalog.md`
 
-1. Update the relevant skill/workflow Markdown.
-2. Reflect new commands or guards in `AGENTS.md`.
-3. Document rationale in `README.md` so new teammates and agents inherit the context.
+## Customizando para sua Equipe
 
-This demo provides a solid foundation for embedding AI collaboration into a fullstack delivery process. Customize it incrementally and keep the documentation evolving with your team.
+- Altere gerenciadores de pacotes Node ou scripts nas skills para corresponder às suas ferramentas (npm, yarn, turbo, etc.).
+- Adicione skills específicas de serviços (ex: `payments-settlement`, `ml-model-serving`).
+- Expanda workflows com etapas específicas do domínio (apps mobile, pipelines de dados).
+- Publique esta configuração como um pacote `pi` adicionando um `package.json` com um manifesto `pi`.
+
+## Contribuindo com Melhorias
+
+1. Atualize o Markdown da skill/workflow relevante.
+2. Reflita novos comandos ou proteções no `AGENTS.md`.
+3. Documente a justificativa no `README.md` para que novos colegas de equipe e agentes herdem o contexto.
+
+Esta demonstração fornece uma base sólida para incorporar a colaboração com IA em um processo de entrega fullstack. Personalize-o incrementalmente e mantenha a documentação evoluindo com sua equipe.
+
 # fullstack-agent-demo

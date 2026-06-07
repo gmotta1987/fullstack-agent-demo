@@ -1,0 +1,21 @@
+// Prisma schema for @app/api.
+// Local dev:  pnpm db:migrate:dev   (interactive, creates migrations)
+// CI / prod:  pnpm db:migrate       (prisma migrate deploy, non-interactive)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  body      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
